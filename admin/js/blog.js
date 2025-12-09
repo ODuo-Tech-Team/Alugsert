@@ -249,14 +249,15 @@ async function handleSubmit(e) {
             const hasNewImage = imageInput.files && imageInput.files.length > 0;
 
             if (hasNewImage) {
-                // Upload image first using PATCH
+                // Upload image first using POST with action parameter
                 const imageFormData = new FormData();
                 imageFormData.append('image', imageInput.files[0]);
+                imageFormData.append('action', 'update_image');
 
                 try {
-                    // apiRequest will automatically handle FormData and set correct headers
+                    // Use POST for file upload (PHP populates $_FILES only for POST)
                     await apiRequest(`blog.php?id=${editingId}`, {
-                        method: 'PATCH',
+                        method: 'POST',
                         body: imageFormData
                     });
                 } catch (error) {

@@ -1,7 +1,7 @@
 <?php
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
-header("Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE");
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE");
 header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
 
 require_once 'config/database.php';
@@ -104,10 +104,92 @@ if ($method === 'GET') {
     exit();
 }
 
-// POST - Create post (requires auth)
+// POST - Create post OR Update image (requires auth)
 if ($method === 'POST') {
     $user = checkAuth();
 
+    // Check if this is an image update for existing post
+    if (isset($_GET['id']) && isset($_POST['action']) && $_POST['action'] === 'update_image') {
+        // This is an image update for existing post
+        $id = $_GET['id'];
+
+        // Check if post exists
+        $checkQuery = "SELECT id, image FROM blog_posts WHERE id = :id";
+        $checkStmt = $db->prepare($checkQuery);
+        $checkStmt->bindParam(':id', $id);
+        $checkStmt->execute();
+        $existingPost = $checkStmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$existingPost) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Post não encontrado']);
+            exit();
+        }
+
+        // Handle image upload
+        if (!isset($_FILES['image']) || $_FILES['image']['error'] === UPLOAD_ERR_NO_FILE) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Nenhuma imagem foi enviada']);
+            exit();
+        }
+
+        // Validate image
+        $errors = validateImageUpload($_FILES['image']);
+        if (!empty($errors)) {
+            http_response_code(400);
+            echo json_encode(['error' => implode(', ', $errors)]);
+            exit();
+        }
+
+        $uploadDir = __DIR__ . '/../uploads/blog/';
+
+        // Create directory if it doesn't exist
+        if (!file_exists($uploadDir)) {
+            if (!mkdir($uploadDir, 0750, true)) {
+                http_response_code(500);
+                echo json_encode(['error' => 'Não foi possível criar o diretório de uploads']);
+                exit();
+            }
+        }
+
+        $fileExt = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+        $fileName = uniqid() . '_' . time() . '.' . $fileExt;
+        $uploadPath = $uploadDir . $fileName;
+
+        if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
+            $imagePath = '/uploads/blog/' . $fileName;
+
+            // Delete old image if exists
+            if ($existingPost['image']) {
+                $oldImagePath = __DIR__ . '/..' . $existingPost['image'];
+                $realPath = realpath($oldImagePath);
+                $uploadDirReal = realpath(__DIR__ . '/../uploads/');
+
+                if ($realPath && $uploadDirReal && strpos($realPath, $uploadDirReal) === 0 && file_exists($realPath)) {
+                    unlink($realPath);
+                }
+            }
+
+            // Update image in database
+            $updateQuery = "UPDATE blog_posts SET image = :image WHERE id = :id";
+            $updateStmt = $db->prepare($updateQuery);
+            $updateStmt->bindParam(':image', $imagePath);
+            $updateStmt->bindParam(':id', $id);
+
+            if ($updateStmt->execute()) {
+                echo json_encode(['success' => true, 'message' => 'Imagem atualizada com sucesso', 'image_url' => $imagePath]);
+            } else {
+                http_response_code(500);
+                echo json_encode(['error' => 'Erro ao atualizar imagem no banco de dados']);
+            }
+        } else {
+            http_response_code(500);
+            echo json_encode(['error' => 'Erro ao fazer upload da imagem']);
+        }
+        exit();
+    }
+
+    // Regular POST - Create new post
     $data = $_POST;
 
     if (!isset($data['title']) || empty($data['title']) || !isset($data['content']) || empty($data['content'])) {
@@ -229,114 +311,6 @@ if ($method === 'POST') {
             http_response_code(500);
             echo json_encode(['error' => 'Erro ao criar post']);
         }
-    }
-    exit();
-}
-
-// PATCH - Update post image only (requires auth)
-if ($method === 'PATCH') {
-    $user = checkAuth();
-
-    // DEBUG: Log what we're receiving
-    error_log('PATCH Request - Method: ' . $_SERVER['REQUEST_METHOD']);
-    error_log('PATCH Request - Content-Type: ' . ($_SERVER['CONTENT_TYPE'] ?? 'not set'));
-    error_log('PATCH Request - $_FILES: ' . print_r($_FILES, true));
-    error_log('PATCH Request - $_POST: ' . print_r($_POST, true));
-
-    if (!isset($_GET['id'])) {
-        http_response_code(400);
-        echo json_encode(['error' => 'ID é obrigatório']);
-        exit();
-    }
-
-    $id = $_GET['id'];
-
-    // Check if post exists
-    $checkQuery = "SELECT id, image FROM blog_posts WHERE id = :id";
-    $checkStmt = $db->prepare($checkQuery);
-    $checkStmt->bindParam(':id', $id);
-    $checkStmt->execute();
-    $existingPost = $checkStmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$existingPost) {
-        http_response_code(404);
-        echo json_encode(['error' => 'Post não encontrado']);
-        exit();
-    }
-
-    // Handle image upload
-    if (!isset($_FILES['image']) || $_FILES['image']['error'] === UPLOAD_ERR_NO_FILE) {
-        http_response_code(400);
-        echo json_encode([
-            'error' => 'Nenhuma imagem foi enviada',
-            'debug' => [
-                'files_set' => isset($_FILES['image']),
-                'files_error' => $_FILES['image']['error'] ?? 'no file key',
-                'content_type' => $_SERVER['CONTENT_TYPE'] ?? 'not set'
-            ]
-        ]);
-        exit();
-    }
-
-    // Validate image
-    $errors = validateImageUpload($_FILES['image']);
-    if (!empty($errors)) {
-        http_response_code(400);
-        echo json_encode(['error' => implode(', ', $errors)]);
-        exit();
-    }
-
-    $uploadDir = __DIR__ . '/../uploads/blog/';
-
-    // Create directory if it doesn't exist
-    if (!file_exists($uploadDir)) {
-        if (!mkdir($uploadDir, 0750, true)) {
-            http_response_code(500);
-            echo json_encode(['error' => 'Não foi possível criar o diretório de uploads. Verifique as permissões.']);
-            exit();
-        }
-    }
-
-    // Check if directory is writable
-    if (!is_writable($uploadDir)) {
-        http_response_code(500);
-        echo json_encode(['error' => 'Diretório de uploads não tem permissão de escrita.']);
-        exit();
-    }
-
-    $fileExt = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
-    $fileName = uniqid() . '_' . time() . '.' . $fileExt;
-    $uploadPath = $uploadDir . $fileName;
-
-    if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
-        $imagePath = '/uploads/blog/' . $fileName;
-
-        // Delete old image if exists
-        if ($existingPost['image']) {
-            $oldImagePath = __DIR__ . '/..' . $existingPost['image'];
-            $realPath = realpath($oldImagePath);
-            $uploadDirReal = realpath(__DIR__ . '/../uploads/');
-
-            if ($realPath && $uploadDirReal && strpos($realPath, $uploadDirReal) === 0 && file_exists($realPath)) {
-                unlink($realPath);
-            }
-        }
-
-        // Update image in database
-        $updateQuery = "UPDATE blog_posts SET image = :image WHERE id = :id";
-        $updateStmt = $db->prepare($updateQuery);
-        $updateStmt->bindParam(':image', $imagePath);
-        $updateStmt->bindParam(':id', $id);
-
-        if ($updateStmt->execute()) {
-            echo json_encode(['success' => true, 'message' => 'Imagem atualizada com sucesso', 'image_url' => $imagePath]);
-        } else {
-            http_response_code(500);
-            echo json_encode(['error' => 'Erro ao atualizar imagem no banco de dados']);
-        }
-    } else {
-        http_response_code(500);
-        echo json_encode(['error' => 'Erro ao fazer upload da imagem. Verifique as permissões do servidor.']);
     }
     exit();
 }
