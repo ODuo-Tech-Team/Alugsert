@@ -245,10 +245,30 @@ async function handleSubmit(e) {
 
         let response;
         if (editingId) {
-            // Update - Convert to JSON for PUT (file upload not supported in update)
+            // If updating with a new image, upload it first
+            const hasNewImage = imageInput.files && imageInput.files.length > 0;
+
+            if (hasNewImage) {
+                // Upload image first using PATCH
+                const imageFormData = new FormData();
+                imageFormData.append('image', imageInput.files[0]);
+
+                try {
+                    // apiRequest will automatically handle FormData and set correct headers
+                    await apiRequest(`blog.php?id=${editingId}`, {
+                        method: 'PATCH',
+                        body: imageFormData
+                    });
+                } catch (error) {
+                    throw new Error('Erro ao fazer upload da imagem: ' + error.message);
+                }
+            }
+
+            // Update other fields with PUT (no image)
             const data = {};
             for (let [key, value] of formData.entries()) {
-                if (key !== 'image') { // Skip image field in update
+                // Skip image and id fields in update (image was handled above, id is in URL)
+                if (key !== 'image' && key !== 'id') {
                     data[key] = value;
                 }
             }

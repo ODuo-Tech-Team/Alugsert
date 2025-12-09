@@ -59,17 +59,27 @@ function logout() {
 // Make API request
 async function apiRequest(endpoint, options = {}) {
     const token = getToken();
-    const headers = {
-        ...options.headers,
-    };
 
-    if (token && !options.noAuth) {
-        headers['Authorization'] = `Bearer ${token}`;
-    }
+    // Build headers - special handling for FormData
+    const isFormData = options.body instanceof FormData;
+    let headers;
 
-    // Handle FormData (for file uploads)
-    if (!(options.body instanceof FormData)) {
-        headers['Content-Type'] = 'application/json';
+    if (isFormData) {
+        // For FormData, only set Authorization header
+        // DO NOT set Content-Type - browser will set it with boundary
+        headers = {};
+        if (token && !options.noAuth) {
+            headers['Authorization'] = `Bearer ${token}`;
+        }
+    } else {
+        // For JSON requests, set all headers
+        headers = {
+            'Content-Type': 'application/json',
+            ...options.headers,
+        };
+        if (token && !options.noAuth) {
+            headers['Authorization'] = `Bearer ${token}`;
+        }
     }
 
     try {

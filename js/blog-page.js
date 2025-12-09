@@ -65,7 +65,7 @@ async function loadPosts() {
         const data = await response.json();
         allPosts = (data.data || []).map(post => ({
             ...post,
-            image_url: post.image ? post.image : 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&h=600&fit=crop'
+            image_url: post.image_url ? post.image_url : 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&h=600&fit=crop'
         }));
         renderPosts(allPosts);
     } catch (error) {
