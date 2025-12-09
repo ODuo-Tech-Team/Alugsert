@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Equipamento - Alug-Sert</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PSMB6CSK');</script>
+    <!-- End Google Tag Manager -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/footer.css?v=2">
+    <link rel="stylesheet" href="css/whatsapp.css">
+    <style>
+        /* Fix header wrapping issue */
+        .header-container {
+            max-width: 100% !important;
+        }
+
+        .nav-desktop {
+            gap: 1.5rem !important;
+        }
+
+        /* Equipment Details Page Styles */
+        .details-page {
+            min-height: 100vh;
+            padding: 120px 0 80px;
+            background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .breadcrumb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #3f94e9;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb-link:hover {
+            text-decoration: underline;
+            gap: 12px;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 64px;
+        }
+
+        /* Image Section */
+        .image-section {
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .image-card {
+            background: transparent;
+            border-radius: 0;
+            overflow: visible;
+            box-shadow: none;
+        }
+
+        .image-wrapper {
+            background: transparent;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            max-height: 500px;
+        }
+
+        /* Info Section */
+        .info-section {
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .product-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(63, 148, 233, 0.1);
+            color: #3f94e9;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .product-description {
+            font-size: 1.125rem;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        /* Features List */
+        .features-section {
+            margin-bottom: 32px;
+        }
+
+        .features-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: #4b5563;
+        }
+
+        .feature-bullet {
+            width: 8px;
+            height: 8px;
+            background: #3f94e9;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* CTA Button */
+        .btn-quote {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 18px 32px;
+            background: #00b846;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-quote:hover {
+            background: #009a3b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 184, 70, 0.4);
+        }
+
+        /* Benefits Cards */
+        .benefits-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 64px;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: rgba(63, 148, 233, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3f94e9;
+        }
+
+        .benefit-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .benefit-description {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #3f94e9 0%, #2563eb 100%);
+            border-radius: 16px;
+            padding: 64px 48px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(63, 148, 233, 0.25);
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .cta-description {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 640px;
+            margin: 0 auto 32px;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 40px;
+            background: white;
+            color: #3f94e9;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            background-color: #FFF;
+        }
+
+        /* Loading and Error */
+        .loading-container,
+        .error-container {
+            text-align: center;
+            padding: 80px 20px;
+            color: #6b7280;
+        }
+
+        .error-container h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1f2937;
+        }
+
+        .error-container p {
+            font-size: 1.125rem;
+            margin-bottom: 32px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 32px;
+            background: #3f94e9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: #2d7fd0;
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .product-title {
+                font-size: 2rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .image-wrapper {
+                min-height: 400px;
+            }
+
+            .benefits-section {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .cta-section {
+                padding: 48px 32px;
+            }
+
+            .cta-title {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .details-page {
+                padding: 100px 0 60px;
+            }
+
+            .product-title {
+                font-size: 1.75rem;
+            }
+
+            .product-description {
+                font-size: 1rem;
+            }
+
+            .image-wrapper {
+                min-height: 300px;
+                padding: 16px;
+            }
+
+            .cta-section {
+                padding: 40px 24px;
+            }
+
+            .cta-title {
+                font-size: 1.5rem;
+            }
+
+            .cta-description {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSMB6CSK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="header-placeholder"></div>
+
+    <main class="details-page">
+        <div class="container">
+            <div id="productContent">
+                <div class="loading-container">
+                    <p>Carregando equipamento...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/header.js"></script>
+    <script src="js/footer.js?v=2"></script>
+    <script src="js/whatsapp.js"></script>
+    <script>
+        // Get API base URL
+        function getApiBase() {
+            return window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/')) + '/api-php';
+        }
+
+        const API_BASE = getApiBase();
+
+        // Get slug from URL
+        function getSlugFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('slug');
+        }
+
+        // Load equipment
+        async function loadEquipment() {
+            const slug = getSlugFromURL();
+
+            if (!slug) {
+                showError('Equipamento não especificado');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/equipments.php?slug=${slug}`);
+                const data = await response.json();
+
+                if (data.error) {
+                    showError(data.error);
+                } else if (data.id) {
+                    // API returns equipment directly when searching by slug
+                    renderEquipment(data);
+                } else if (data.data) {
+                    // API returns {data: equipment} for lists
+                    renderEquipment(data.data);
+                } else {
+                    showError('Equipamento não encontrado');
+                }
+            } catch (error) {
+                console.error('Error loading equipment:', error);
+                showError('Erro ao carregar equipamento');
+            }
+        }
+
+        // Render equipment
+        function renderEquipment(equipment) {
+            const content = document.getElementById('productContent');
+
+            // Parse features from description or content
+            const features = [];
+            if (equipment.content) {
+                // Try to extract bullet points or features from content
+                const lines = equipment.content.split('\n');
+                lines.forEach(line => {
+                    if (line.trim().startsWith('-') || line.trim().startsWith('•')) {
+                        features.push(line.trim().substring(1).trim());
+                    }
+                });
+            }
+
+            // Default features if none found
+            if (features.length === 0) {
+                features.push('Equipamento de alta qualidade');
+                features.push('Manutenção regular garantida');
+                features.push('Suporte técnico disponível');
+            }
+
+            let featuresHTML = '';
+            if (features.length > 0) {
+                featuresHTML = `
+                    <div class="features-section">
+                        <h3 class="features-title">Características:</h3>
+                        <ul class="features-list">
+                            ${features.map(feature => `
+                                <li class="feature-item">
+                                    <div class="feature-bullet"></div>
+                                    <span>${feature}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+
+            content.innerHTML = `
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="/equipamentos" class="breadcrumb-link">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                        </svg>
+                        Voltar para Equipamentos
+                    </a>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid">
+                    <!-- Image Section -->
+                    <div class="image-section">
+                        <div class="image-card">
+                            <div class="image-wrapper">
+                                <img src="${equipment.image || 'assets/images/placeholder.jpg'}" alt="${equipment.title}" class="product-image">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Section -->
+                    <div class="info-section">
+                        <div class="product-badge">Locação/Venda</div>
+                        <h1 class="product-title">${equipment.title}</h1>
+                        <p class="product-description">${equipment.description || ''}</p>
+
+                        ${featuresHTML}
+
+                        <a href="https://api.whatsapp.com/send?phone=551639459555&text=Ol%C3%A1!%20Vim%20pelo%20Site!%20Gostaria%20de%20saber%20mais%20sobre:%20${encodeURIComponent(equipment.title)}" target="_blank" class="btn-quote">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+                            </svg>
+                            Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Benefits Cards -->
+                <div class="benefits-section">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/>
+                            </svg>
+                        </div>
+                        <h3 class="benefit-title">Produto de Qualidade</h3>
+                        <p class="benefit-description">Produtos de marcas reconhecidas no mercado</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5v-7zm1.294 7.456A1.999 1.999 0 0 1 4.732 11h5.536a2.01 2.01 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456zM12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12v4zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="benefit-title">Entrega Rápida</h3>
+                        <p class="benefit-description">Entregas ágeis para sua obra ou empresa</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z"/>
+                                <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="benefit-title">Garantia</h3>
+                        <p class="benefit-description">Produtos com garantia e suporte técnico</p>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <section class="cta-section">
+                    <h2 class="cta-title">Interessado neste Produto?</h2>
+                    <p class="cta-description">
+                        Entre em contato conosco para mais informações e solicite um orçamento sem compromisso
+                    </p>
+                    <a href="https://api.whatsapp.com/send?phone=551639459555&text=Ol%C3%A1!%20Vim%20pelo%20Site!" target="_blank" class="btn-cta">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+                        </svg>
+                        Entre em contato
+                    </a>
+                </section>
+            `;
+        }
+
+        // Show error
+        function showError(message) {
+            const content = document.getElementById('productContent');
+            content.innerHTML = `
+                <div class="error-container">
+                    <h2>${message}</h2>
+                    <p>O equipamento que você está procurando não foi encontrado.</p>
+                    <a href="/equipamentos" class="btn-back">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                        </svg>
+                        Ver Todos os Equipamentos
+                    </a>
+                </div>
+            `;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadEquipment);
+    </script>
+</body>
+</html>

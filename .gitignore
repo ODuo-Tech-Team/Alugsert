@@ -1,0 +1,66 @@
+# Environment variables (contains sensitive credentials)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Uploads directory (user-generated content)
+uploads/*
+!uploads/.htaccess
+
+# Backups
+backups/
+*.sql
+*.sql.gz
+*.sql.zip
+*.dump
+
+# Logs
+logs/
+*.log
+error_log
+access_log
+
+# PHP
+vendor/
+composer.lock
+composer.phar
+
+# Node.js (if using npm/yarn for frontend tools)
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+
+# System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# Build files
+dist/
+build/
+
+# Development files
+test.php
+debug.php
+phpinfo.php

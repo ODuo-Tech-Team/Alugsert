@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a Alugsert - Líder no mercado de locação e venda de equipamentos para indústria e construção civil">
+    <meta name="keywords" content="alugsert, sobre nós, locação, equipamentos, construção civil, indústria">
+    <title>Sobre Nós - Alugsert</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PSMB6CSK');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/footer.css?v=2">
+    <link rel="stylesheet" href="css/whatsapp.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(63, 148, 233, 0.95), rgba(63, 148, 233, 0.85)),
+                        url('assets/images/about-construction.jpg') center/cover;
+            color: white;
+            text-align: center;
+                padding: 140px 0px 100px 0px;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+
+        }
+
+        .about-hero .highlight {
+            color: #c91d1d;
+        }
+
+        .about-hero p {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            opacity: 0.9;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 4rem 1rem;
+            background: rgba(63, 148, 233, 0.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item .stat-number {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #3f94e9;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item .stat-label {
+            font-size: 1rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* Company Story Section */
+        .company-story {
+            padding: 5rem 1rem;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 55% 45%;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .story-content .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(63, 148, 233, 0.1);
+            border-radius: 50px;
+            color: #3f94e9;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .story-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .story-content h2 .highlight {
+            color: #3f94e9;
+        }
+
+        .story-content p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .story-image {
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 1rem;
+            background: rgba(63, 148, 233, 0.05);
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-header .highlight {
+            color: #3f94e9;
+        }
+
+        .timeline-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-marker {
+            flex-shrink: 0;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: #3f94e9;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item:not(:last-child) .timeline-marker::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 2px;
+            height: 100px;
+            background: rgba(63, 148, 233, 0.2);
+            transform: translateX(-50%);
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+
+        .timeline-content p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Mission & Vision Cards */
+        .mission-vision {
+            padding: 5rem 1rem;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .mission-card {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid #3f94e9;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .mission-card.vision-card {
+            border-top-color: #c91d1d;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+        }
+
+        .mission-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #3f94e9, rgba(63, 148, 233, 0.7));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .vision-card .mission-icon {
+            background: linear-gradient(135deg, #c91d1d, rgba(239, 68, 68, 0.7));
+        }
+
+        .mission-card h3 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .mission-card p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #6b7280;
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 5rem 1rem;
+            background: #f3f4f64d;
+        }
+
+        .values-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .values-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .values-header .highlight {
+            color: #3f94e9;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid #e2e4e9;
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(63, 148, 233, 0.5);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .value-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 12px;
+            background: rgba(63, 148, 233, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: #3f94e9;
+        }
+
+        .value-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .value-card p {
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: #6b7280;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 5rem 1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-content .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(63, 148, 233, 0.1);
+            border-radius: 50px;
+            color: #3f94e9;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .team-content h2 .highlight {
+            color: #3f94e9;
+        }
+
+        .team-content p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .benefit-item:hover {
+            background: rgba(63, 148, 233, 0.05);
+        }
+
+        .check-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            background: #3f94e9;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .team-image {
+            position: relative;
+        }
+
+        .team-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        /* CTA Section */
+        .cta-final {
+            padding: 5rem 1rem;
+            background: linear-gradient(135deg, #3f94e9, rgba(63, 148, 233, 0.9));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-final h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .cta-final .highlight {
+            color: #c91d1d;
+        }
+
+        .cta-final p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .story-grid,
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                display: flex;
+                flex-direction: column-reverse;
+                gap: 2rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                gap: 1rem;
+            }
+
+            .timeline-marker {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSMB6CSK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- Header will be loaded here -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="container">
+                <h1>Líder no mercado de <br><span class="highlight">locação e venda</span> de <br>equipamentos</h1>
+                <p>Soluções completas para Indústria e Construção Civil com qualidade e excelência</p>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">2021</div>
+                        <div class="stat-label">Fundada em</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Clientes Atendidos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Equipamentos Disponíveis</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Story -->
+        <section class="company-story">
+            <div class="container">
+                <div class="story-grid">
+                    <div class="story-content">
+                        <div class="badge">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 h-4 w-4"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg>
+                            Nossa História
+                        </div>
+                        <h2>Soluções que <span class="highlight">Transformam</span> Projetos</h2>
+                        <p>
+                            Somos uma empresa especializada em <strong>locação e venda de equipamentos e materiais diversos para indústria e construção civil</strong>,
+                            fundada em <strong>21/07/2021</strong> com objetivo de sanar as dores e dificuldades do setor de manutenção industrial e civil.
+                        </p>
+                        <p>
+                            Com sócios conhecedores profundos do setor, constituímos a Alugsert para ser uma empresa líder neste mercado,
+                            com o propósito de resolver a carência de equipamentos de qualidade em nossa região.
+                        </p>
+                        <div class="story-buttons">
+                            <a href="equipamentos.html" class="btn btn-primary">Ver Equipamentos</a>
+                            <a href="https://wa.link/6mco86" target="_blank" class="btn btn-success">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="story-image">
+                        <img src="assets/images/alugsert-store.png" alt="Loja Alug-Sert" onerror="this.src='https://via.placeholder.com/600x400?text=Loja+Alugsert'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <section class="timeline-section">
+            <div class="container">
+                <div class="timeline-header">
+                    <div class="badge" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(63, 148, 233, 0.1); border-radius: 50px; color: #3f94e9; font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        Nossa Trajetória
+                    </div>
+                    <h2>Evolução <span class="highlight">Constante</span></h2>
+                    <p style="font-size: 1.125rem; color: #6b7280; max-width: 800px; margin: 0 auto;">
+                        Conheça os marcos principais da nossa jornada de crescimento e inovação
+                    </p>
+                </div>
+                <div class="timeline-list">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2021</div>
+                        <div class="timeline-content">
+                            <h3>Fundação da Alug-Sert</h3>
+                            <p>Fundada em 21/07/2021 com objetivo de sanar as dores e dificuldades do setor de manutenção industrial e civil</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2022</div>
+                        <div class="timeline-content">
+                            <h3>Expansão do Portfólio</h3>
+                            <p>Ampliação significativa do catálogo de equipamentos e materiais para atender demandas diversificadas</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2023</div>
+                        <div class="timeline-content">
+                            <h3>Liderança Regional</h3>
+                            <p>Consolidação como empresa líder no mercado de locação e venda de equipamentos na região</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2024</div>
+                        <div class="timeline-content">
+                            <h3>Inovação e Crescimento</h3>
+                            <p>Investimento em tecnologia e expansão da equipe técnica especializada</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="mission-vision">
+            <div class="container">
+                <div class="mission-grid">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3>Nossa Missão</h3>
+                        <p>
+                            Sanar as dores e as dificuldades do setor de manutenção industrial e civil, construindo uma empresa
+                            líder no mercado de locação, venda de equipamentos e EPI´s, buscando entregar ao cliente a melhor
+                            experiência de atendimento e qualidade.
+                        </p>
+                    </div>
+                    <div class="mission-card vision-card">
+                        <div class="mission-icon">
+                            <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                        </div>
+                        <h3>Nossa Visão</h3>
+                        <p>
+                            Ser uma empresa reconhecida na área industrial e civil, disponibilizando estoque diversificado,
+                            produtos e máquinas atuais do mercado, de fácil manuseio e qualidade, se comprometendo também com
+                            o desenvolvimento sustentável do seu negócio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values -->
+        <section class="values-section">
+            <div class="container">
+                <div class="values-header">
+                    <h2>Nossos <span class="highlight">Valores</span></h2>
+                    <p style="font-size: 1.125rem; color: #6b7280; max-width: 800px; margin: 0 auto;">
+                        Os princípios que guiam nossas ações e decisões diariamente
+                    </p>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                            </svg>
+                        </div>
+                        <h3>Excelência</h3>
+                        <p>Comprometidos em superar as expectativas dos nossos clientes</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3>Transparência</h3>
+                        <p>Relações baseadas em confiança e honestidade</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                        </div>
+                        <h3>Inovação</h3>
+                        <p>Sempre buscando as melhores soluções do mercado</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <h3>Melhoria Contínua</h3>
+                        <p>Evolução constante em processos e serviços</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <h3>Satisfação do Cliente</h3>
+                        <p>Foco total na experiência e resultados</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <h3>Segurança</h3>
+                        <p>Equipamentos certificados e procedimentos rigorosos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="container">
+                <div class="team-grid">
+                    <div class="team-image">
+                        <img src="assets/images/team-meeting.jpg" alt="Equipe Alug-Sert" onerror="this.src='https://via.placeholder.com/600x400?text=Equipe+Alugsert'">
+                    </div>
+                    <div class="team-content">
+                        <div class="badge">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            Nossa Equipe
+                        </div>
+                        <h2>Equipe <span class="highlight">Qualificada</span> e Experiente</h2>
+                        <p>
+                            Nossa equipe é formada por profissionais experientes do setor de construção civil e industrial,
+                            que conhecem profundamente as necessidades e desafios dos nossos clientes.
+                        </p>
+                        <div class="team-benefits">
+                            <div class="benefit-item">
+                                <div class="check-icon">
+                                    <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span>Profissionais especializados e certificados</span>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="check-icon">
+                                    <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span>Atendimento personalizado e consultivo</span>
+                            </div>
+                            <div class="benefit-item" style="display: none;">
+                                <div class="check-icon">
+                                    <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span>Suporte técnico completo 24/7</span>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="check-icon">
+                                    <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span>Treinamento e orientação de uso</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.link/6mco86" target="_blank" class="btn btn-success" style="margin-top: 1.5rem; display: inline-block;">Fale com Nossa Equipe</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="cta-final">
+            <div class="container">
+                <h2>Pronto para Iniciar seu <span class="highlight">Projeto</span>?</h2>
+                <p>Entre em contato conosco e descubra como podemos ajudar seu projeto com os melhores equipamentos do mercado</p>
+                <div class="cta-buttons">
+                    <a href="https://wa.link/6mco86" target="_blank" class="btn btn-success" style="font-size: 1.125rem; padding: 1rem 2rem;">Solicitar Orçamento</a>
+                    <a href="equipamentos.html" class="btn btn-secondary" style="font-size: 1.125rem; padding: 1rem 2rem;">Ver Equipamentos</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/header.js"></script>
+    <script src="js/footer.js?v=2"></script>
+</body>
+</html>

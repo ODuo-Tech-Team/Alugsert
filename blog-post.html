@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post - Alug-Sert Blog</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PSMB6CSK');</script>
+    <!-- End Google Tag Manager -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/footer.css?v=2">
+    <link rel="stylesheet" href="css/whatsapp.css">
+    <style>
+        /* Blog Post Page Styles */
+        .post-page {
+            min-height: 100vh;
+            padding: 120px 0 80px;
+            background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+        }
+
+        .post-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .breadcrumb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #408AE8;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb-link:hover {
+            text-decoration: underline;
+            gap: 12px;
+        }
+
+        /* Post Header */
+        .post-header {
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #408AE8;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .post-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .share-button:hover {
+            color: #408AE8;
+        }
+
+        /* Featured Image */
+        .featured-image-wrapper {
+            margin-bottom: 48px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+
+        /* Post Content */
+        .post-content {
+            font-size: 1.125rem;
+            line-height: 1.75;
+            color: #374151;
+            margin-bottom: 64px;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .post-content h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-top: 48px;
+            margin-bottom: 16px;
+        }
+
+        .post-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+
+        .post-content p {
+            margin-bottom: 24px;
+        }
+
+        .post-content ul,
+        .post-content ol {
+            margin-bottom: 24px;
+            padding-left: 24px;
+        }
+
+        .post-content li {
+            margin-bottom: 8px;
+        }
+
+        .post-content a {
+            color: #408AE8;
+            text-decoration: none;
+        }
+
+        .post-content a:hover {
+            text-decoration: underline;
+        }
+
+        .post-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 32px 0;
+        }
+
+        /* Share Card */
+        .share-card {
+            background: rgba(64, 138, 232, 0.05);
+            padding: 48px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 64px;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        .share-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+
+        .share-card-description {
+            font-size: 1rem;
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+
+        .btn-share {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: #408AE8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-share:hover {
+            background: #3272c4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(64, 138, 232, 0.4);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #408AE8 0%, #2563eb 100%);
+            border-radius: 16px;
+            padding: 64px 48px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(64, 138, 232, 0.25);
+            animation: fadeInUp 0.6s ease-out 0.5s both;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .cta-description {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 640px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: white;
+            color: #408AE8;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-cta-secondary:hover {
+            background: #00b846;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Loading and Error */
+        .loading-container,
+        .error-container {
+            text-align: center;
+            padding: 80px 20px;
+            color: #6b7280;
+        }
+
+        .error-container h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1f2937;
+        }
+
+        .error-container p {
+            font-size: 1.125rem;
+            margin-bottom: 32px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 32px;
+            background: #408AE8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: #3272c4;
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .post-title {
+                font-size: 2.5rem;
+            }
+
+            .featured-image {
+                height: 400px;
+            }
+
+            .share-card {
+                padding: 32px;
+            }
+
+            .cta-section {
+                padding: 48px 32px;
+            }
+
+            .cta-title {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .post-page {
+                padding: 100px 0 60px;
+            }
+
+            .post-title {
+                font-size: 2rem;
+            }
+
+            .featured-image {
+                height: 300px;
+            }
+
+            .post-content {
+                font-size: 1rem;
+            }
+
+            .post-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .post-content h3 {
+                font-size: 1.25rem;
+            }
+
+            .share-card {
+                padding: 24px;
+            }
+
+            .share-card-title {
+                font-size: 1.25rem;
+            }
+
+            .cta-section {
+                padding: 40px 24px;
+            }
+
+            .cta-title {
+                font-size: 1.5rem;
+            }
+
+            .cta-description {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-cta-primary,
+            .btn-cta-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSMB6CSK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="header"></div>
+
+    <main class="post-page">
+        <div class="container">
+            <div class="post-wrapper">
+                <div id="postContent">
+                    <div class="loading-container">
+                        <p>Carregando artigo...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/header.js"></script>
+    <script src="js/footer.js?v=2"></script>
+    <script src="js/whatsapp.js"></script>
+    <script>
+        // Get API base URL
+        function getApiBase() {
+            return window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/')) + '/api-php';
+        }
+
+        const API_BASE = getApiBase();
+
+        // Get slug from URL
+        function getSlugFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('slug');
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            const day = date.getDate();
+            const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            const month = months[date.getMonth()];
+            const year = date.getFullYear();
+            return `${day} ${month} ${year}`;
+        }
+
+        // Calculate read time
+        function calculateReadTime(content) {
+            if (!content) return '5 min';
+            const wordsPerMinute = 200;
+            const text = content.replace(/<[^>]*>/g, ''); // Remove HTML tags
+            const words = text.split(/\s+/).length;
+            const minutes = Math.ceil(words / wordsPerMinute);
+            return `${minutes} min`;
+        }
+
+        // Share function
+        function sharePost(title) {
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    url: window.location.href
+                }).catch(err => console.log('Error sharing:', err));
+            } else {
+                // Fallback: copy URL to clipboard
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Link copiado para a área de transferência!');
+                });
+            }
+        }
+
+        // Load post
+        async function loadPost() {
+            const slug = getSlugFromURL();
+
+            if (!slug) {
+                showError('Artigo não especificado');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/blog.php?slug=${slug}`);
+                const data = await response.json();
+
+                if (data.data) {
+                    renderPost(data.data);
+
+                    // Update page title
+                    document.title = data.data.title + ' - Alug-Sert Blog';
+                } else {
+                    showError('Artigo não encontrado');
+                }
+            } catch (error) {
+                console.error('Error loading post:', error);
+                showError('Erro ao carregar artigo');
+            }
+        }
+
+        // Render post
+        function renderPost(post) {
+            const content = document.getElementById('postContent');
+            const readTime = calculateReadTime(post.content);
+
+            content.innerHTML = `
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="/blog" class="breadcrumb-link">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                        </svg>
+                        Voltar para o Blog
+                    </a>
+                </div>
+
+                <!-- Post Header -->
+                <article class="post-header">
+                    <div class="category-badge">${post.category_name || 'Geral'}</div>
+                    <h1 class="post-title">${post.title}</h1>
+
+                    <div class="post-meta">
+                        <span class="meta-item">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+                            </svg>
+                            ${formatDate(post.created_at)}
+                        </span>
+                        <span class="meta-item">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/>
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/>
+                            </svg>
+                            ${readTime}
+                        </span>
+                        <button class="share-button" onclick="sharePost('${post.title.replace(/'/g, "\\'")}')">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.499 2.499 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5zm-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+                            </svg>
+                            Compartilhar
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Featured Image -->
+                <div class="featured-image-wrapper">
+                    <img src="${post.image || 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80'}" alt="${post.title}" class="featured-image" onerror="this.src='https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80'">
+                </div>
+
+                <!-- Post Content -->
+                <div class="post-content">
+                    ${post.excerpt ? `<p style="font-size: 1.25rem; font-weight: 500; color: #6b7280; margin-bottom: 32px;">${post.excerpt}</p>` : ''}
+                    ${post.content || ''}
+                </div>
+
+                <!-- Share Card -->
+                <div class="share-card">
+                    <h3 class="share-card-title">Gostou deste artigo?</h3>
+                    <p class="share-card-description">Compartilhe com sua equipe e ajude a promover a segurança no trabalho</p>
+                    <button class="btn-share" onclick="sharePost('${post.title.replace(/'/g, "\\'")}')">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.499 2.499 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5zm-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+                        </svg>
+                        Compartilhar
+                    </button>
+                </div>
+
+                <!-- CTA Section -->
+                <section class="cta-section">
+                    <h2 class="cta-title">Precisa de Equipamentos de Segurança?</h2>
+                    <p class="cta-description">
+                        A Alug-Sert possui todos os equipamentos necessários para trabalhos seguros em espaços confinados e construção civil
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="/equipamentos" class="btn-cta-primary">Ver Equipamentos</a>
+                        <a href="https://wa.link/6mco86" target="_blank" class="btn-cta-secondary">Solicitar Orçamento</a>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Show error
+        function showError(message) {
+            const content = document.getElementById('postContent');
+            content.innerHTML = `
+                <div class="error-container">
+                    <h2>${message}</h2>
+                    <p>O artigo que você está procurando não foi encontrado.</p>
+                    <a href="/blog" class="btn-back">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                        </svg>
+                        Voltar para o Blog
+                    </a>
+                </div>
+            `;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadPost);
+    </script>
+</body>
+</html>
